@@ -1,0 +1,109 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "9b320863",
+   "metadata": {},
+   "source": [
+    "# КРАВАВИЙ GAME — запуск у Google Colab\n",
+    "\n",
+    "Цей блокнот допоможе завантажити ZIP-проєкт гри, розпакувати його та переглянути файли. Це вихідний код Telegram Mini App; для постійної роботи в Telegram потрібен окремий HTTPS-хостинг."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "a1f61011",
+   "metadata": {},
+   "source": [
+    "## 1. Завантаж ZIP-проєкт\n",
+    "\n",
+    "Запусти клітинку нижче та вибери файл `kravaviy_telegram_game_project.zip`, який ти завантажив із чату."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "da93842a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from google.colab import files\n",
+    "uploaded = files.upload()\n",
+    "zip_name = next(iter(uploaded))\n",
+    "print('Завантажено:', zip_name)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cfad9177",
+   "metadata": {},
+   "source": [
+    "## 2. Розпакуй проєкт"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "020e5db6",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import zipfile, os\n",
+    "project_dir = '/content/kravaviy_game'\n",
+    "os.makedirs(project_dir, exist_ok=True)\n",
+    "with zipfile.ZipFile(zip_name, 'r') as z:\n",
+    "    z.extractall(project_dir)\n",
+    "print('Файли проєкту:')\n",
+    "for root, dirs, files_list in os.walk(project_dir):\n",
+    for name in files_list:\n",
+    "        print(os.path.relpath(os.path.join(root, name), project_dir))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "41dab147",
+   "metadata": {},
+   "source": [
+    "## 3. Переглянь головний файл гри"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b46533de",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from pathlib import Path\n",
+    "html_path = Path(project_dir) / 'public' / 'index.html'\n",
+    "if html_path.exists():\n",
+    "    print(html_path.read_text(encoding='utf-8')[:12000])\n",
+    "else:\n",
+    "    print('Не знайдено public/index.html. Перевір список файлів вище.')"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "47f76ace",
+   "metadata": {},
+   "source": [
+    "## Важливо\n",
+    "\n",
+    "Google Colab — це середовище для роботи з кодом, а не постійний хостинг Telegram-бота. Не вставляй свій BOT_TOKEN у відкриті клітинки чи публічні файли. Щоб опублікувати Mini App, потрібен HTTPS-хостинг і налаштування через BotFather."
+   ]
+  }
+ ],
+ "metadata": {
+  "colab": {
+   "name": "Kravaviy_Game_Colab.ipynb",
+   "provenance": []
+  },
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
